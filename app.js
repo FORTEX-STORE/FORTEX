@@ -14,7 +14,7 @@ var money=function(n){return n>0?"$"+Math.round(n).toLocaleString("es-CO"):""};
 var waNum=function(){return String(S.wa||"").replace(/\D/g,"")};
 var waGen=function(){return "https://wa.me/"+waNum()+"?text="+encodeURIComponent("Hola Fortex, quiero ver el catálogo y consultar tallas.")};
 var waLink=function(p,c){
-  var t="Hola Fortex, me interesa el "+p.n+" ("+ref(p)+(p.colors.length>1&&c?", color "+c.n:"")+"). ¿Qué tallas tienen?";
+  var t="Hola, me interesa el "+p.n+" ("+ref(p)+(p.colors.length>1&&c?", color "+c.n:"")+"). ¿Qué esta disponible?";
   return "https://wa.me/"+waNum()+"?text="+encodeURIComponent(t);
 };
 var bg=function(h){return h.length>1?"linear-gradient(135deg,"+okHex(h[0])+" 50%,"+okHex(h[1])+" 50%)":okHex(h[0])};
