@@ -6,7 +6,7 @@ var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var okUrl=function(u){return /^fotos\/[\w.\-]+$/.test(u||"")?u:""};
 var okHex=function(h){return /^#[0-9a-fA-F]{6}$/.test(h||"")?h:"#cccccc"};
-var CATS=["Todos","Mujer","Hombre","Unisex"];
+var CATS=["Todos"].concat(["Mujer","Hombre","Unisex"].filter(function(c){return S.products.some(function(p){return p.c==c})}));
 var cur="Todos",query="",sel={};
 var norm=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")};
 var ref=function(p){return "Ref. "+String(p.id).padStart(2,"0")};
@@ -24,12 +24,12 @@ var LOGO="fotos/logo.jpg";
 
 function renderAll(){
   var ps=S.products;
-  var hero=[2,5,6].map(function(i){return ps[i]}).filter(Boolean);
+  var hero=[11,9,3].map(function(i){return ps[i]}).filter(Boolean);
   var mos=(hero.length==3?hero:ps.slice(0,3)).map(function(p){return '<div><img src="'+img0(p.colors[0])+'" alt="" loading="lazy"></div>'}).join("");
   var wa=waNum();
   $("root").innerHTML=
    '<header class="top"><div class="w"><a href="#inicio" aria-label="Fortex"><img class="logo" src="'+LOGO+'" alt="Fortex"></a><nav><a href="#catalogo">Catálogo</a><a href="#pedir">Cómo pedir</a></nav><a class="cta" href="'+waGen()+'" target="_blank" rel="noopener">WhatsApp</a></div></header>'+
-   '<section class="hero" id="inicio"><div class="w"><div><p class="eyebrow">Calzado deportivo y casual</p><h1>Pisa <em>fuerte</em> con Fortex.</h1><p class="lead">Tenis para mujer, hombre y unisex, cada modelo en varios colores. Elige el tuyo y pídelo por WhatsApp con tu talla.</p><div class="btns"><a class="cta" href="#catalogo">Ver catálogo</a><a class="btn2" href="#pedir">Cómo pedir</a></div></div><div class="mosaic">'+mos+'</div></div></section>'+
+   '<section class="hero" id="inicio"><div class="w"><div><p class="eyebrow">Calzado deportivo y casual</p><h1>Pisa <em>fuerte</em> con Fortex.</h1><p class="lead">Tenis deportivos y casuales, cada modelo en varios colores. Elige el tuyo y pídelo por WhatsApp con tu talla.</p><div class="btns"><a class="cta" href="#catalogo">Ver catálogo</a><a class="btn2" href="#pedir">Cómo pedir</a></div></div><div class="mosaic">'+mos+'</div></div></section>'+
    '<section class="cat" id="catalogo"><div class="w"><h2>Catálogo</h2><p class="sub">Toca un zapato para ver todos sus colores.</p><div class="bar"><div class="filters" id="f" role="group" aria-label="Filtrar por categoría"></div><input type="search" id="q" class="search" placeholder="Buscar zapato o color" aria-label="Buscar zapato o color"></div><div class="grid" id="g"></div></div></section>'+
    '<section class="how" id="pedir"><div class="w"><h2>Pedir es fácil</h2><ol class="steps"><li><b>Elige tu modelo</b><span>Mira los colores disponibles y anota la referencia.</span></li><li><b>Escríbenos por WhatsApp</b><span>El botón de cada zapato abre el chat con tu elección ya escrita. Solo agrega tu talla.</span></li><li><b>Coordinamos pago y entrega</b><span>Te confirmamos disponibilidad y precio por el mismo chat.</span></li></ol><a class="cta" href="'+waGen()+'" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></section>'+
    '<footer class="ft"><div class="w"><img class="logo" src="'+LOGO+'" alt="Fortex"><span>'+(wa?"WhatsApp: +"+esc(wa)+" · ":"")+'Las fotos son de referencia. Consulta tallas y colores disponibles.</span></div></footer>';
