@@ -13,8 +13,9 @@ var ref=function(p){return "Ref. "+String(p.id).padStart(2,"0")};
 var money=function(n){return n>0?"$"+Math.round(n).toLocaleString("es-CO"):""};
 var waNum=function(){return String(S.wa||"").replace(/\D/g,"")};
 var waGen=function(){return "https://wa.me/"+waNum()+"?text="+encodeURIComponent("Hola Fortex, quiero ver el catálogo y consultar tallas.")};
+var waAsk=function(t){return "https://wa.me/"+waNum()+"?text="+encodeURIComponent("Buen día, Fortex. No encontré en el catálogo el modelo que busco"+(t?" ("+t+")":"")+". Quisiera solicitarles que lo consigan. Indico a continuación modelo, color y talla: ")};
 var waLink=function(p,c){
-  var t="Hola, me interesa el "+p.n+" ("+ref(p)+(p.colors.length>1&&c?", color "+c.n:"")+"). ¿Qué esta disponible?";
+  var t="Hola Fortex, me interesa el "+p.n+" ("+ref(p)+(p.colors.length>1&&c?", color "+c.n:"")+"). ¿Qué tallas tienen?";
   return "https://wa.me/"+waNum()+"?text="+encodeURIComponent(t);
 };
 var bg=function(h){return h.length>1?"linear-gradient(135deg,"+okHex(h[0])+" 50%,"+okHex(h[1])+" 50%)":okHex(h[0])};
@@ -28,9 +29,10 @@ function renderAll(){
   var mos=(hero.length==3?hero:ps.slice(0,3)).map(function(p){return '<div><img src="'+img0(p.colors[0])+'" alt="" loading="lazy"></div>'}).join("");
   var wa=waNum();
   $("root").innerHTML=
-   '<header class="top"><div class="w"><a href="#inicio" aria-label="Fortex"><img class="logo" src="'+LOGO+'" alt="Fortex"></a><nav><a href="#catalogo">Catálogo</a><a href="#pedir">Cómo pedir</a></nav><a class="cta" href="'+waGen()+'" target="_blank" rel="noopener">WhatsApp</a></div></header>'+
+   '<header class="top"><div class="w"><a href="#inicio" aria-label="Fortex"><img class="logo" src="'+LOGO+'" alt="Fortex"></a><nav><a href="#catalogo">Catálogo</a><a href="#solicitar">Solicitar modelo</a><a href="#pedir">Cómo pedir</a></nav><a class="cta" href="'+waGen()+'" target="_blank" rel="noopener">WhatsApp</a></div></header>'+
    '<section class="hero" id="inicio"><div class="w"><div><p class="eyebrow">Calzado deportivo y casual</p><h1>Pisa <em>fuerte</em> con Fortex.</h1><p class="lead">Tenis deportivos y casuales, cada modelo en varios colores. Elige el tuyo y pídelo por WhatsApp con tu talla.</p><div class="btns"><a class="cta" href="#catalogo">Ver catálogo</a><a class="btn2" href="#pedir">Cómo pedir</a></div></div><div class="mosaic">'+mos+'</div></div></section>'+
    '<section class="cat" id="catalogo"><div class="w"><h2>Catálogo</h2><p class="sub">Toca un zapato para ver todos sus colores.</p><div class="bar"><div class="filters" id="f" role="group" aria-label="Filtrar por categoría"></div><input type="search" id="q" class="search" placeholder="Buscar zapato o color" aria-label="Buscar zapato o color"></div><div class="grid" id="g"></div></div></section>'+
+   '<section class="ask-sec" id="solicitar"><div class="w"><div class="ask-box"><div><h2>¿No encontró el modelo que busca?</h2><p>Contamos con una amplia red de proveedores y podemos conseguirlo para usted. Indíquenos el modelo, el color y la talla, y le confirmaremos la disponibilidad y el precio a la brevedad.</p></div><a class="cta" href="'+waAsk("")+'" target="_blank" rel="noopener">Solicitar un modelo</a></div></div></section>'+
    '<section class="how" id="pedir"><div class="w"><h2>Pedir es fácil</h2><ol class="steps"><li><b>Elige tu modelo</b><span>Mira los colores disponibles y anota la referencia.</span></li><li><b>Escríbenos por WhatsApp</b><span>El botón de cada zapato abre el chat con tu elección ya escrita. Solo agrega tu talla.</span></li><li><b>Coordinamos pago y entrega</b><span>Te confirmamos disponibilidad y precio por el mismo chat.</span></li></ol><a class="cta" href="'+waGen()+'" target="_blank" rel="noopener">Escribir por WhatsApp</a></div></section>'+
    '<footer class="ft"><div class="w"><img class="logo" src="'+LOGO+'" alt="Fortex"><span>'+(wa?"WhatsApp: +"+esc(wa)+" · ":"")+'Las fotos son de referencia. Consulta tallas y colores disponibles.</span></div></footer>';
   $("q").addEventListener("input",function(e){query=norm(e.target.value);renderGrid()});
@@ -52,7 +54,7 @@ function renderGrid(){
       (p.price>0?'<div class="price">'+money(p.price)+'</div>':'<div class="price none">Consulta el precio</div>')+
       (n>1?'<div class="sw">'+dots(p,i)+'</div><div class="more">Disponible en '+n+' colores</div>':"")+
       '<div class="sp"></div><a class="ask" href="'+waLink(p,c)+'" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></article>';
-  }).join(""):'<p class="empty">No encontramos zapatos con ese filtro.</p>';
+  }).join(""):'<div class="empty"><p>No encontramos ese modelo en el catálogo.</p><a class="cta" href="'+waAsk(query)+'" target="_blank" rel="noopener">Solicitarlo por WhatsApp</a></div>';
 }
 function openLb(p,ci,pi){
   var c=p.colors[ci],n=p.colors.length;

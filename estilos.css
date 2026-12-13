@@ -114,3 +114,10 @@ footer.ft .logo{height:36px}
 .bar .filters{margin-bottom:0;flex:1 1 auto;min-width:0}
 .search{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;min-width:220px;flex:0 1 260px}
 @media(max-width:700px){.search{flex:1 1 100%}}
+
+.ask-sec{padding-block:48px;scroll-margin-top:60px}
+.ask-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.ask-box>div{flex:1 1 320px;min-width:0}
+.ask-box h2{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.2vw,1.9rem);letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.ask-box p{margin:0;color:var(--muted);max-width:60ch}
+.empty p{margin:0 0 14px}
