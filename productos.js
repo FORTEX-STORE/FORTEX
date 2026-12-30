@@ -1,10 +1,11 @@
 window.FORTEX={
  "wa": "573207521100",
+ "cats": ["Zapatos", "Peluches", "Accesorios", "Música"],
  "productos": [
   {
    "id": 1,
-   "n": "New Balance 2000",
-   "c": "Unisex",
+   "n": "Runner suela de resortes",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -21,8 +22,8 @@ window.FORTEX={
   },
   {
    "id": 2,
-   "n": "Armani Caballero Gs",
-   "c": "Unisex",
+   "n": "Runner urbano suela alta",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -59,8 +60,8 @@ window.FORTEX={
   },
   {
    "id": 3,
-   "n": "Louis Vuitton Dama Y Caballero",
-   "c": "Unisex",
+   "n": "Tenis negro con brillos",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -76,8 +77,8 @@ window.FORTEX={
   },
   {
    "id": 4,
-   "n": "Air Force 1",
-   "c": "Unisex",
+   "n": "Clásico bajo cuero",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -93,8 +94,8 @@ window.FORTEX={
   },
   {
    "id": 5,
-   "n": "Nike Supreme",
-   "c": "Unisex",
+   "n": "Clásico bajo edición especial",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -121,8 +122,8 @@ window.FORTEX={
   },
   {
    "id": 6,
-   "n": "Lacoste Caballero Ton A1",
-   "c": "Unisex",
+   "n": "Runner retro bicolor",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -159,8 +160,8 @@ window.FORTEX={
   },
   {
    "id": 7,
-   "n": "Nike For One F1",
-   "c": "Unisex",
+   "n": "Clásico bajo suela miel",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -187,8 +188,8 @@ window.FORTEX={
   },
   {
    "id": 8,
-   "n": "Bota Nike Hiper Dunk",
-   "c": "Unisex",
+   "n": "Bota deportiva alta",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -235,8 +236,8 @@ window.FORTEX={
   },
   {
    "id": 9,
-   "n": "Adidas Ultra Bost",
-   "c": "Hombre",
+   "n": "Runner liviano tres franjas",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -273,8 +274,8 @@ window.FORTEX={
   },
   {
    "id": 10,
-   "n": "Diesel Caucho Ma",
-   "c": "Unisex",
+   "n": "Runner casual suela caucho",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -309,8 +310,8 @@ window.FORTEX={
   },
   {
    "id": 11,
-   "n": "Nike Caballero Dv 1",
-   "c": "Hombre",
+   "n": "Runner cámara visible",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -357,8 +358,8 @@ window.FORTEX={
   },
   {
    "id": 12,
-   "n": "Brahma",
-   "c": "Hombre",
+   "n": "Casual cuero suela blanca",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
@@ -404,8 +405,8 @@ window.FORTEX={
   },
   {
    "id": 13,
-   "n": "Bota Retro 4",
-   "c": "Unisex",
+   "n": "Bota alta retro",
+   "c": "Zapatos",
    "price": 110000,
    "colors": [
     {
