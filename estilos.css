@@ -159,3 +159,8 @@ footer.ft .logo{height:36px}
 .tile i{font-style:normal;font-size:12px;opacity:.85}
 footer.ft .brand{color:var(--ink)}
 footer.ft .logo{height:38px}
+
+.tile.soon{display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px dashed #13264055;color:var(--ink);cursor:default}
+.tile.soon .ic{display:flex;color:var(--accent);margin-bottom:34px}
+.tile.soon span{background:none;color:var(--ink);align-items:center;text-align:center;padding:0 10px 14px}
+.tile.soon i{color:var(--muted);opacity:1}
